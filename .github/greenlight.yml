@@ -5,11 +5,13 @@ required_reviewer_checks: []
 # path can auto-approve. The server's hard floor still keeps
 # .github/workflows/**, .github/greenlight.yml, .github/greenlight/prompts/**
 # and **/CODEOWNERS behind a human.
-auto_approve_paths: ["**"]
+auto_approve_paths:
+  - name: whole repo
+    paths: ["**"]
 
-# Opt in to the two-humans rule. Greenlight posts a
-# `greenlight/two-humans` check on every PR: one human for a PR
-# Greenlight could auto-approve, two for any other PR. The check is not
+# Opt in to the two-approvals rule. Greenlight's `greenlight` check
+# needs one approval for a PR Greenlight could auto-approve, two for
+# any other PR. The check is not
 # required in the ruleset yet, so it blocks nothing. `machine_users`
 # lists user accounts that are bots; GitHub App (`[bot]`) accounts are
 # excluded automatically. See greenlight/docs/onboarding-a-repo.md in
