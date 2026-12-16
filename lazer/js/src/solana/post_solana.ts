@@ -42,8 +42,8 @@ const main = async () => {
       "wss://pyth-lazer-1.dourolabs.app/v1/stream",
       "wss://pyth-lazer-2.dourolabs.app/v1/stream",
     ],
-    // Connections are spread round-robin across the urls: two per router.
-    numConnections: 6,
+    // Connections are spread round-robin across the urls: one per router.
+    numConnections: 3,
     token: process.env.ACCESS_TOKEN!,
   });
 
