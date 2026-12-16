@@ -35,7 +35,15 @@ const connection = new Connection(SOLANA_RPC_URL, "confirmed");
 const payer = Keypair.fromSecretKey(PAYER_SECRET_KEY);
 const main = async () => {
   const client = await PythLazerClient.create({
-    urls: ["wss://pyth-lazer.dourolabs.app/v1/stream"],
+    // Connect to all 3 redundant router instances. The client deduplicates
+    // messages, so one router going down does not interrupt the stream.
+    urls: [
+      "wss://pyth-lazer-0.dourolabs.app/v1/stream",
+      "wss://pyth-lazer-1.dourolabs.app/v1/stream",
+      "wss://pyth-lazer-2.dourolabs.app/v1/stream",
+    ],
+    // Connections are spread round-robin across the urls: one per router.
+    numConnections: 3,
     token: process.env.ACCESS_TOKEN!,
   });
 
